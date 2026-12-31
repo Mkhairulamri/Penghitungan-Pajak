@@ -1,0 +1,249 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #0b1614);
+  --ink: light-dark(#10201d, #e8f0ee);
+  --mut: light-dark(#52635f, #a3b5b0);
+  --line: light-dark(#cfd9d6, #2b3d39);
+  --fld: light-dark(#fff, #13231f);
+  --soft: light-dark(#e6f5c8, #1d3a2c);
+  --red: light-dark(#b8321f, #ff8f7d);
+  --grn: light-dark(#00463c, #cfe8a0);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+.band {
+  padding: clamp(24px, 4vw, 52px) max(5vw, 16px);
+}
+.in {
+  max-width: 1080px;
+  margin: auto;
+}
+h1,
+h2 {
+  font-family: 'Inter Tight', Inter, sans-serif;
+  line-height: 1.1;
+  margin: 0;
+}
+h2 {
+  font-size: 26px;
+}
+p {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  min-height: 44px;
+  border-radius: 6px;
+}
+input,
+select {
+  width: 100%;
+  background: var(--fld);
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+}
+button {
+  background: none;
+  border: 1px solid currentColor;
+  padding: 8px 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #ff6f59;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.top {
+  background: #00463c;
+  color: #fff;
+}
+.top h1 {
+  font-size: clamp(24px, 4vw, 32px);
+}
+.top .in {
+  display: grid;
+  gap: 24px;
+}
+.big {
+  font:
+    700 clamp(40px, 9vw, 68px)/1.05 'Inter Tight',
+    Inter,
+    sans-serif;
+  color: #e6f5c8;
+  margin: 4px 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 6px 0;
+  font-variant-numeric: tabular-nums;
+}
+.bar b {
+  font-size: 18px;
+}
+.trk {
+  height: 16px;
+  background: #0d5a4e;
+}
+.trk i {
+  display: block;
+  height: 100%;
+  background: #e6f5c8;
+}
+.bar small {
+  grid-column: 2/4;
+  font-size: 13px;
+  color: #c4d9d3;
+}
+.bar.off {
+  opacity: 0.65;
+}
+@media (min-width: 800px) {
+  .top .in {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: end;
+  }
+}
+
+.co {
+  border-top: 3px solid var(--grn);
+  padding: 18px 0 28px;
+}
+.hd {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+.hd label {
+  flex: 1;
+}
+label,
+.lb {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+label > input,
+label > select,
+.pair {
+  margin-top: 5px;
+}
+.g {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px 20px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.p3 {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1fr);
+}
+.pair > * {
+  margin: 0;
+}
+.hint {
+  font-size: 13px;
+  color: var(--mut);
+  margin-top: 4px;
+  font-weight: 400;
+}
+.err {
+  color: var(--red);
+}
+.chk {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+}
+.chk input {
+  width: 22px;
+  min-height: 22px;
+  height: 22px;
+  margin: 0;
+  flex: none;
+  accent-color: #00463c;
+}
+.act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.res {
+  background: var(--soft);
+}
+.two {
+  display: grid;
+  gap: 36px;
+}
+@media (min-width: 800px) {
+  .two {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+}
+dl {
+  margin: 14px 0 0;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+dd {
+  margin: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+dl .s {
+  font-weight: 600;
+  border-bottom: 2px solid currentColor;
+}
+.note {
+  font-size: 14px;
+  color: var(--mut);
+}
+.note li {
+  margin: 6px 0;
+}

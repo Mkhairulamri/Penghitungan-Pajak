@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kalkulator pajak multi-perusahaan</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="band top">
+      <div class="in">
+        <div>
+          <h1>Pajak penghasilan 2026 dari beberapa perusahaan</h1>
+          <p style="margin-top: 20px">PPh 21 setahun</p>
+          <p class="big" id="tot" aria-live="polite">–</p>
+          <p id="verd"></p>
+        </div>
+        <div id="bars"></div>
+      </div>
+    </header>
+
+    <main class="band">
+      <div class="in">
+        <div class="g" style="margin-bottom: 28px">
+          <label>Status PTKP<select id="st"></select></label>
+          <label
+            >Bukti potong kantor lama sudah diserahkan ke kantor terakhir?<select id="gab">
+              <option value="0">Belum / tidak tahu</option>
+              <option value="1">Sudah, digabung</option>
+            </select></label
+          >
+        </div>
+        <div id="cos"></div>
+        <div class="act">
+          <button id="add" type="button">Tambah perusahaan</button
+          ><button id="clr" type="button">Kosongkan</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="band res">
+      <div class="in">
+        <div class="two">
+          <div>
+            <h2>Dari gaji ke pajak</h2>
+            <dl id="calc"></dl>
+          </div>
+          <div>
+            <h2>Sudah dipotong siapa</h2>
+            <dl id="paid"></dl>
+            <p id="last" style="margin-top: 14px"></p>
+          </div>
+        </div>
+        <p class="act" style="margin-top: 24px">
+          <button id="cp" type="button">Salin ringkasan</button
+          ><span id="cpo" role="status" style="align-self: center"></span>
+        </p>
+      </div>
+    </section>
+    <section class="band">
+      <div class="in note">
+        <h2 style="font-size: 20px; color: var(--ink)">Dasar hitungan</h2>
+        <ul style="padding-left: 20px; max-width: 70ch">
+          <li>
+            Tarif Pasal 17 UU HPP, potongan bulanan TER PP 58/2023, PTKP yang berlaku untuk tahun
+            pajak 2026.
+          </li>
+          <li>Biaya jabatan 5%, maksimal Rp500.000 per bulan kerja di tiap perusahaan.</li>
+          <li>THR dan bonus dianggap angka kotor. Pilihan “× gaji” memakai gaji kotor.</li>
+          <li>
+            Gaji bersih diubah ke kotor dengan memperhitungkan TER dan, bila dicentang, iuran JHT
+            2%, JP 1%, dan BPJS Kesehatan 1%.
+          </li>
+          <li>
+            Kantor lama dianggap sudah menghitung ulang pajak di bulan terakhir Anda dan
+            mengembalikan kelebihan potongan. Isi angka bukti potong bila berbeda.
+          </li>
+          <li>
+            Belum termasuk zakat, natura, premi yang dibayar kantor, PPh 21 ditanggung pemerintah,
+            dan penghasilan suami/istri yang digabung.
+          </li>
+          <li>Ini estimasi, bukan pengganti bukti potong atau SPT di Coretax.</li>
+        </ul>
+      </div>
+    </section>
+    <script src="script.js"></script>
+  </body>
+</html>
